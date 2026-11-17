@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Смена роли";
+    var user = ViewBag.User as Microsoft.AspNetCore.Identity.IdentityUser;
+    var currentRoles = ViewBag.UserRoles as IList<string>;
+    var allRoles = ViewBag.AllRoles as List<Microsoft.AspNetCore.Identity.IdentityRole>;
+}
+
+<h1>Смена роли для @user.Email</h1>
+
+<p>Текущая роль: <strong>@string.Join(", ", currentRoles)</strong></p>
+
+<form asp-action="ManageRoles" method="post">
+    <input type="hidden" name="userId" value="@user.Id" />
+    
+    <div class="form-group">
+        <label>Новая роль:</label>
+        <select name="roleName" class="form-control">
+            <option value="">-- Без роли --</option>
+            @foreach (var role in allRoles)
+            {
+                <option value="@role.Name" selected="@(currentRoles.Contains(role.Name))">@role.Name</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Назад</a>
+</form>

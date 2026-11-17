@@ -1,0 +1,55 @@
+﻿@model IEnumerable<AnimalShelter.Auth.Models.Owner>
+
+@{
+    ViewData["Title"] = "Хозяева";
+    int pageNumber = (int)ViewBag.PageNumber;
+    int totalPages = (int)ViewBag.TotalPages;
+    bool hasPrev = (bool)ViewBag.HasPreviousPage;
+    bool hasNext = (bool)ViewBag.HasNextPage;
+    string searchStr = ViewBag.SearchString as string;
+}
+
+<h1>Список хозяев</h1>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="searchString" value="@searchStr" class="form-control" placeholder="Поиск по ФИО..." />
+        <button type="submit" class="btn btn-primary">Найти</button>
+        <a asp-action="Index" class="btn btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<p><a asp-action="Create" class="btn btn-success">Создать нового</a></p>
+
+<table class="table">
+    <thead>
+        <tr><th>ФИО</th><th>Телефон</th><th>Адрес</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Phone</td>
+                <td>@item.Address</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Редактировать</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Подробности</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Блок пагинации -->
+<nav>
+    <ul class="pagination justify-content-center">
+        <li class="page-item @(hasPrev ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(pageNumber - 1)" asp-route-searchString="@searchStr">Назад</a>
+        </li>
+        <li class="page-item active"><span class="page-link">Страница @pageNumber из @totalPages</span></li>
+        <li class="page-item @(hasNext ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(pageNumber + 1)" asp-route-searchString="@searchStr">Вперед</a>
+        </li>
+    </ul>
+</nav>
