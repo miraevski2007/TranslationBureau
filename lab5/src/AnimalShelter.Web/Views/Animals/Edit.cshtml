@@ -1,0 +1,17 @@
+﻿@model AnimalShelter.Web.Models.AnimalFormViewModel
+<h1>Редактировать животное</h1>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label>Кличка</label><input asp-for="Nickname" class="form-control" required/></div>
+    <div class="mb-3"><label>Вид</label><input asp-for="Species" class="form-control" required/></div>
+    <div class="mb-3">
+        <label>Статус</label>
+        <select asp-for="Status" class="form-control">
+            <option value="Доступен">Доступен</option>
+            <option value="Зарезервирован">Зарезервирован</option>
+            <option value="На лечении">На лечении</option>
+            <option value="Пристроен">Пристроен</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>

@@ -1,0 +1,28 @@
+﻿@model List<(Microsoft.AspNetCore.Identity.IdentityUser User, IList<string> Roles)>
+<h1>Управление пользователями</h1>
+<p><a asp-action="Create" class="btn btn-success">Создать пользователя</a></p>
+<table class="table">
+    <thead><tr><th>Email</th><th>Роль</th><th>Действия</th></tr></thead>
+    <tbody>@foreach (var item in Model) { 
+        <tr>
+            <td>@item.User.Email</td>
+            <td>@(item.Roles.Count > 0 ? string.Join(", ", item.Roles) : "Нет роли")</td>
+            <td>
+                @if (item.User.Email != "admin@mail.com") {
+                    <form asp-action="ChangeRole" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.User.Id" />
+                        <select name="newRole" class="form-select form-select-sm" style="width:auto; display:inline;">
+                            <option value="User">User</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                        <button type="submit" class="btn btn-warning btn-sm">Сменить роль</button>
+                    </form>
+                    <form asp-action="Delete" method="post" style="display:inline;" onsubmit="return confirm('Удалить пользователя?');">
+                        <input type="hidden" name="id" value="@item.User.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                    </form>
+                } else { <span class="text-muted">Главный админ</span> }
+            </td>
+        </tr> 
+    }</tbody>
+</table>

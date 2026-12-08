@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Регистрация";
+}
+<h2>Регистрация</h2>
+<form asp-action="Register" method="post">
+    <div class="mb-3"><label>Email</label><input name="email" class="form-control" required/></div>
+    <div class="mb-3"><label>Пароль</label><input name="password" type="password" class="form-control" required/></div>
+    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+    <a asp-action="Login" class="btn btn-secondary">Уже есть аккаунт? Войти</a>
+</form>

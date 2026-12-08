@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Приют</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <header>
+        <!-- Верхнее меню навигации -->
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Animals" asp-action="Index">AnimalShelter</a>
+                
+                <!-- Ссылки, видимые только авторизованным пользователям -->
+                <ul class="navbar-nav flex-grow-1">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated) {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Animals" asp-action="Index">Животные</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Owners" asp-action="Index">Хозяева</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Requests" asp-action="Index">Заявки</a></li>
+                        
+                        <!-- Ссылка на управление пользователями видна ТОЛЬКО админу -->
+                        @if (User.IsInRole("Admin")) {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">Пользователи</a></li>
+                        }
+                    }
+                </ul>
+                
+                <!-- Блок с именем пользователя и кнопкой выхода -->
+                <ul class="navbar-nav">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated) {
+                        <li class="nav-item"><span class="nav-link text-dark">Привет, @User.Identity.Name</span></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Logout">Выйти</a></li>
+                    } else {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Вход</a></li>
+                    }
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Основной контент страницы -->
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    
+    <!-- Скрипты Bootstrap -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

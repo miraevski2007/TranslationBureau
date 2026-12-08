@@ -1,0 +1,17 @@
+﻿@model AnimalShelter.Data.Models.AdoptionRequest
+<h1>Редактировать заявку</h1>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label>Животное</label><select asp-for="AnimalId" class="form-control" asp-items="@(new SelectList(ViewBag.Animals, "Id", "Nickname"))"></select></div>
+    <div class="mb-3"><label>Владелец</label><select asp-for="OwnerId" class="form-control" asp-items="@(new SelectList(ViewBag.Owners, "Id", "FullName"))"></select></div>
+    <div class="mb-3">
+        <label>Статус</label>
+        <select asp-for="Status" class="form-control">
+            <option value="Ожидание">Ожидание</option>
+            <option value="Одобрена">Одобрена</option>
+            <option value="Отклонена">Отклонена</option>
+            <option value="Завершена">Завершена</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>

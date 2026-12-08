@@ -1,0 +1,54 @@
+﻿@model IEnumerable<AnimalShelter.Data.Models.Animal>
+@{ ViewData["Title"] = "Животные"; }
+<h1>Список животных</h1>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="searchString" class="form-control" value="@ViewBag.CurrentFilter" placeholder="Поиск по кличке или виду..."/>
+        <button type="submit" class="btn btn-primary">Найти</button>
+        <a asp-action="Index" class="btn btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+@if (User.IsInRole("Admin")) {
+    <p><a asp-action="Create" class="btn btn-success">Добавить животное</a></p>
+}
+
+<table class="table table-striped">
+    <thead><tr><th>Кличка</th><th>Вид</th><th>Статус</th><th>Дата</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@item.Nickname</td>
+                <td>@item.Species</td>
+                <td>@item.Status</td>
+                <td>@(item.ArrivalDate.HasValue ? item.ArrivalDate.Value.ToShortDateString() : "")</td>
+                <td>
+                    @if (User.IsInRole("Admin")) {
+                        <a asp-action="Edit" asp-route-id="@item.Id">Редактировать</a> <span>|</span>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- ПАГИНАТОР В СТИЛЕ ФОТО -->
+@{
+    int currentPage = ViewBag.PageNumber;
+    int totalPages = ViewBag.TotalPages;
+}
+<nav class="d-flex justify-content-center">
+    <ul class="pagination">
+        <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)" asp-route-searchString="@ViewBag.CurrentFilter">Назад</a>
+        </li>
+        <li class="page-item active">
+            <span class="page-link">Страница @currentPage из @totalPages</span>
+        </li>
+        <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)" asp-route-searchString="@ViewBag.CurrentFilter">Вперед</a>
+        </li>
+    </ul>
+</nav>

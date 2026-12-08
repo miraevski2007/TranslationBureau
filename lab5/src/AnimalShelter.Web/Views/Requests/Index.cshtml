@@ -1,0 +1,11 @@
+﻿@model IEnumerable<AnimalShelter.Data.Models.AdoptionRequest>
+<h1>Заявки на пристройство</h1>
+<form asp-action="Index" method="get" class="mb-3"><div class="input-group"><input type="text" name="searchString" class="form-control" value="@ViewBag.CurrentFilter" placeholder="Поиск по статусу или кличке..."/><button type="submit" class="btn btn-primary">Найти</button><a asp-action="Index" class="btn btn-secondary">Сбросить</a></div></form>
+@if (User.IsInRole("Admin")) { <p><a asp-action="Create" class="btn btn-success">Подать заявку</a></p> }
+<table class="table"><thead><tr><th>Животное</th><th>Владелец</th><th>Дата</th><th>Статус</th><th></th></tr></thead>
+<tbody>@foreach (var item in Model) { <tr><td>@item.Animal?.Nickname</td><td>@item.Owner?.FullName</td><td>@item.RequestDate.ToShortDateString()</td><td>@item.Status</td><td>@if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@item.Id">Редактировать</a> <span>|</span> <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a> }</td></tr> }</tbody></table>
+<nav class="d-flex justify-content-center"><ul class="pagination">
+    <li class="page-item @(ViewBag.PageNumber == 1 ? "disabled" : "")"><a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.PageNumber - 1)" asp-route-searchString="@ViewBag.CurrentFilter">Назад</a></li>
+    <li class="page-item active"><span class="page-link">Страница @ViewBag.PageNumber из @ViewBag.TotalPages</span></li>
+    <li class="page-item @(ViewBag.PageNumber == ViewBag.TotalPages ? "disabled" : "")"><a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.PageNumber + 1)" asp-route-searchString="@ViewBag.CurrentFilter">Вперед</a></li>
+</ul></nav>

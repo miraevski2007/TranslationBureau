@@ -1,0 +1,13 @@
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\bin\Debug\net10.0\AnimalShelter.Data.deps.json
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\bin\Debug\net10.0\AnimalShelter.Data.dll
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\bin\Debug\net10.0\AnimalShelter.Data.pdb
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.csproj.AssemblyReference.cache
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.GeneratedMSBuildEditorConfig.editorconfig
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.AssemblyInfoInputs.cache
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.AssemblyInfo.cs
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.csproj.CoreCompileInputs.cache
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.sourcelink.json
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.dll
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\refint\AnimalShelter.Data.dll
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\AnimalShelter.Data.pdb
+D:\загрузки\работы\prakt_zadanie\lab5\src\AnimalShelter.Data\obj\Debug\net10.0\ref\AnimalShelter.Data.dll

@@ -1,0 +1,8 @@
+﻿@model AnimalShelter.Data.Models.Animal
+<h1>Удалить животное?</h1>
+<h3>Вы уверены, что хотите удалить @Model.Nickname?</h3>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>

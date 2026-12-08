@@ -1,0 +1,8 @@
+﻿@model AnimalShelter.Data.Models.Owner
+<h1>Редактировать хозяина</h1>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label>ФИО</label><input asp-for="FullName" class="form-control" required/></div>
+    <div class="mb-3"><label>Телефон</label><input asp-for="Phone" class="form-control" /></div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>

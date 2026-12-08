@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AnimalShelter.Data/AnimalShelter.Data.csproj" />
+    <Project Path="src/AnimalShelter.Web/AnimalShelter.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AnimalShelter.Tests/AnimalShelter.Tests.csproj" />
+  </Folder>
+</Solution>
