@@ -1,0 +1,29 @@
+﻿name: .NET Build and Test
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+        
+    # ВАЖНО: указываем, что решение лежит в папке Lab05
+    - name: Restore dependencies
+      run: dotnet restore Lab05/Lab5_AnimalShelter.slnx
+      
+    - name: Build
+      run: dotnet build Lab05/Lab5_AnimalShelter.slnx --no-restore
+      
+    - name: Test
+      run: dotnet test Lab05/Lab5_AnimalShelter.slnx --no-build --verbosity normal
