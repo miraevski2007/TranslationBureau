@@ -16,9 +16,9 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 10.0.x
+        # Используем 9-ю версию, так как GitHub пока не поддерживает 10-ю на серверах
+        dotnet-version: 9.0.x
         
-    # ВАЖНО: указываем, что решение лежит в папке Lab05
     - name: Restore dependencies
       run: dotnet restore Lab05/Lab5_AnimalShelter.slnx
       
